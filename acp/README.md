@@ -90,7 +90,7 @@ A present-but-useless `staticcheck` is also a failure, not a pass: if it
 reports `matched no packages` it analyzed nothing, which usually happens when
 the binary is newer than the active Go toolchain. `staticcheck` 0.8.x needs a
 Go >= 1.26 toolchain while this module declares `go 1.23`, so CI pins a
-`golang:1.26.9` container for exactly that reason.
+`golang:1.26.12` container for exactly that reason.
 
 ### CI
 
@@ -101,7 +101,7 @@ module.
 `.github/workflows/acp-ci.yml` covers it instead — a dedicated workflow
 for the nested module, the same idea as `pages-ci.yml` for `pages/`.
 Linux CI runs the license, English-only, formatting, line-ending, `go.mod`
-tidy, vet, staticcheck, coverage and govulncheck gates in a `golang:1.26.9`
+tidy, vet, staticcheck, coverage and govulncheck gates in a `golang:1.26.12`
 container, builds the adapter and runs the pinned official Python SDK smoke
 test with mock OCR. The workflow has only the `test` job; there are no
 cross-platform build jobs.
